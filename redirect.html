@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    // URL parametrelerini al
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type'); // "profile" veya "book"
+    const id = params.get('id');     // USERID veya BOOKID
+
+    if (type && id) {
+      // Uygulama yüklüyse kitaphanem://... linki aç
+      window.location.href = `kitaphanem://${type}/${id}`;
+    } else {
+      // Eğer parametre yoksa fallback göster
+      document.write(`
+        Uygulamanız açılmazsa buraya <a href='kitaphanem://profile/DEFAULTID'>tıklayın</a>.
+      `);
+    }
+  </script>
+</head>
+<body>
+  <p>Uygulamanız açılmıyorsa tarayıcıyı kullanın.</p>
+</body>
+</html>
